@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yuhao Xu</title>
+  <meta name="description" content="Yuhao Xu — CEO at 四川及至科技有限公司. Physiological-signal foundation models for clinical applications, with smart rings for on-device data acquisition and recording.">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Patrick+Hand&display=swap" rel="stylesheet">
   <style>
     :root{
@@ -173,6 +174,38 @@
     .pub{margin:12px 0;padding:12px;border-left:6px solid var(--blue)}
     .pub .meta{color:var(--muted);font-size:14px}
 
+    /* Biography and experience retain the original Mayday palette and type. */
+    .biography-grid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}
+    .biography-copy{line-height:1.75}
+    .biography-copy p:first-child{margin-top:0}
+    .biography-copy p:last-child{margin-bottom:0}
+    .position-card{line-height:1.65}
+    .position-card h3{margin:0 0 8px}
+    .position-card h3:not(:first-child){margin-top:24px}
+    .position-card p{margin:0 0 12px;overflow-wrap:anywhere}
+    .position-period{display:block;color:var(--muted);font-size:0.875rem;margin-top:4px}
+    .experience-group{margin-top:28px}
+    .experience-group + .experience-group{margin-top:36px}
+    .experience-heading{font-size:1.25rem;margin:0 0 8px}
+    .experience-list{list-style:none;padding:0;margin:0}
+    .experience-row{display:grid;grid-template-columns:88px minmax(0,1fr);gap:24px;padding:22px 0;align-items:stretch}
+    .experience-row + .experience-row{border-top:1px solid #e8edf1}
+    .experience-logo{position:relative;min-width:0}
+    .experience-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+    .experience-description{line-height:1.6;min-width:0}
+    .experience-description p{margin:0}
+    .experience-period{display:block;color:var(--muted);margin-top:2px}
+    .experience-detail{font-size:0.9375rem;margin-top:6px !important}
+    .experience-detail a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+    @media (max-width:600px){
+      .experience-row{grid-template-columns:56px minmax(0,1fr);gap:16px}
+      h2{flex-wrap:wrap}
+      .subtitle{padding:0 20px}
+      .ball{width:clamp(40px,12vw,70px);height:clamp(40px,12vw,70px)}
+      .hanging-ball-wrapper:first-child .ball-label{left:0}
+      .hanging-ball-wrapper:last-child .ball-label{right:0}
+    }
+
     footer{padding:30px 24px; text-align:center;}
     .contact{display:flex;gap:12px;flex-wrap:wrap}
     .contact a{border:3px solid #000;border-radius:12px;padding:10px 14px;background:#fff;box-shadow:4px 4px 0 #000;color:#000;}
@@ -317,35 +350,87 @@
 
   <div class="header-info">
     <h1 class="title">Yuhao Xu</h1>
-    <div class="subtitle">Visiting Scholar at Emory University</div>
+    <div class="subtitle">CEO at <span lang="zh-CN">四川及至科技有限公司</span></div>
   </div>
 
   <main class="container">
     <section id="about">
       <h2><span class="tag">About</span> Biography</h2>
-      <div class="grid">
-        <div class="card">
+      <div class="grid biography-grid">
+        <div class="card biography-copy">
           <p>
-            I am a researcher in AI for Healthcare, currently working as a Visiting Scholar at Emory University under the guidance of
-            <a href="https://www.cs.emory.edu/~jyang71/">Dr. Carl Yang</a>.
-            My research focuses on building medical time-series foundation models, aiming to advance the field through rigorous quantitative methods and open science practices.
+            I am the CEO of <span lang="zh-CN">四川及至科技有限公司</span>, a role I have held since May 2026.
+            I lead our work on physiological-signal foundation models for clinical applications,
+            paired with smart rings for on-device data acquisition and recording.
+          </p>
+          <p>
+            My research focuses on AI for healthcare and medical time-series foundation models.
+            My current work brings this research into medical applications, connecting physiological
+            data collected by wearable devices with the models that learn from those signals.
+          </p>
+          <p>
+            Previously, I was a Visiting Scholar at Emory University from June 2024 to May 2026,
+            advised by <a href="https://www.cs.emory.edu/~jyang71/">Prof. Carl Yang</a>.
+            Before that, I worked as a Research Assistant at New York University Shanghai
+            and a Summer Research Intern at Rice University.
           </p>
         </div>
-        <div class="card">
-          <h3 style="margin:0 0 8px">Current Position</h3>
-          <p>[2024 - Present] [Emory University] · [Computer Science] · [Visiting Scholar]</p>
-          <h3 style="margin:12px 0 8px">Research Keywords</h3>
-          <p>AI for Healthcare, Time Series, Foundation Model.</p>
+        <div class="card position-card">
+          <h3>Current Position</h3>
+          <p><strong>CEO</strong><br><span lang="zh-CN">四川及至科技有限公司</span><span class="position-period">May 2026 - Present</span></p>
+          <h3>Current Focus</h3>
+          <p>Physiological-signal foundation models for clinical applications, with smart rings for data acquisition and recording.</p>
+          <h3>Research Keywords</h3>
+          <p>AI for Healthcare, Physiological Signals, Time Series, Foundation Models, Wearable Sensing.</p>
         </div>
       </div>
     </section>
 
-    <section id="education">
-      <h2><span class="tag" style="background:var(--yellow)">Education</span> Education</h2>
-      <ul class="list">
-        <li>[M.E., Tongji University], [2021 - 2024]</li>
-        <li>[B.E., Jiaxing University], [2017 - 2021]</li>
-      </ul>
+    <section id="experience">
+      <h2><span class="tag" style="background:var(--yellow)">Experience</span> Experience</h2>
+      <div class="experience-group" id="education">
+        <h3 class="experience-heading">Education</h3>
+        <ul class="experience-list">
+          <li class="experience-row">
+            <div class="experience-logo"><img src="photo/logos/tongji.png" alt="Tongji University logo" loading="lazy"></div>
+            <div class="experience-description">
+              <p>[M.E., Tongji University], <span class="experience-period">[2021 - 2024]</span></p>
+            </div>
+          </li>
+          <li class="experience-row">
+            <div class="experience-logo"><img src="photo/logos/jiaxing.png" alt="Jiaxing University logo" loading="lazy"></div>
+            <div class="experience-description">
+              <p>[B.E., Jiaxing University], <span class="experience-period">[2017 - 2021]</span></p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="experience-group" id="intern">
+        <h3 class="experience-heading">Intern</h3>
+        <ul class="experience-list">
+          <li class="experience-row">
+            <div class="experience-logo"><img src="photo/logos/emory.svg" alt="Emory University logo" loading="lazy"></div>
+            <div class="experience-description">
+              <p>[Visiting Scholar, Emory University], <span class="experience-period">[Jun. 2024 - May. 2026]</span></p>
+              <p class="experience-detail">Advisor: <a href="https://www.cs.emory.edu/~jyang71/">Prof. Carl Yang</a> · Atlanta, USA</p>
+            </div>
+          </li>
+          <li class="experience-row">
+            <div class="experience-logo"><img src="photo/logos/nyu-shanghai.jpg" alt="New York University torch logo" loading="lazy"></div>
+            <div class="experience-description">
+              <p>[Research Assistant, New York University Shanghai], <span class="experience-period">[Sep. 2023 - Jun. 2024]</span></p>
+              <p class="experience-detail">Advisor: Prof. Qiaoyu (Steven) Tan · Shanghai, China</p>
+            </div>
+          </li>
+          <li class="experience-row">
+            <div class="experience-logo"><img src="photo/logos/rice.svg" alt="Rice University logo" loading="lazy"></div>
+            <div class="experience-description">
+              <p>[Summer Research Intern, Rice University], <span class="experience-period">[May. 2023 - Sep. 2023]</span></p>
+              <p class="experience-detail">Advisor: Prof. Xia (Ben) Hu · Remote</p>
+            </div>
+          </li>
+        </ul>
+      </div>
     </section>
 
     <section id="news">
@@ -394,7 +479,7 @@
       <h2><span class="tag" style="background:var(--green)">Contact</span> Contact</h2>
       <p>I welcome collaboration and exchange. Please contact me via:</p>
       <div class="contact">
-        <a href="mailto:yxu81@emory.edu">Email</a>
+        <a href="mailto:yuhao.xu@jizhitech.top">Email</a>
         <a href="https://scholar.google.com/citations?user=7KqxLa0AAAAJ&hl=zh-CN">Google Scholar</a>
         <a href="https://github.com/yuhaoxu99">GitHub</a>
         <a href="https://drive.google.com/file/d/1HgInrnWYDeD9ZMLCREZ6xT7CfC4w5x6q/view?usp=sharing">CV</a>
