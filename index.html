@@ -167,25 +167,21 @@
     section{padding:28px 24px;border-bottom:1px dashed #ccc}
     h2{font-size:26px;margin:0 0 14px;font-weight:800;display:flex;align-items:center;gap:8px}
     h2 .tag{display:inline-block;padding:6px 10px;border:3px solid #000;border-radius:12px;box-shadow:3px 3px 0 #000;background:var(--red);font-size:0.8em}
-    .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-    .card{padding:16px;border:3px solid #000;border-radius:14px;box-shadow:4px 4px 0 #000;background:#fff}
     .list{margin:0;padding-left:18px}
     .list li{margin:8px 0}
     .pub{margin:12px 0;padding:12px;border-left:6px solid var(--blue)}
     .pub .meta{color:var(--muted);font-size:14px}
 
     /* Biography and experience retain the original Mayday palette and type. */
-    .biography-grid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}
-    .biography-copy{line-height:1.75}
+    .biography-copy{max-width:76ch;line-height:1.75}
     .biography-copy p:first-child{margin-top:0}
     .biography-copy p:last-child{margin-bottom:0}
-    .position-card{line-height:1.65}
-    .position-card h3{margin:0 0 8px}
-    .position-card h3:not(:first-child){margin-top:24px}
-    .position-card p{margin:0 0 12px;overflow-wrap:anywhere}
-    .position-period{display:block;color:var(--muted);font-size:0.875rem;margin-top:4px}
-    .experience-group{margin-top:28px}
-    .experience-group + .experience-group{margin-top:36px}
+    .experience-grid{
+      display:grid;
+      grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);
+      gap:36px;
+      margin-top:28px;
+    }
     .experience-heading{font-size:1.25rem;margin:0 0 8px}
     .experience-list{list-style:none;padding:0;margin:0}
     .experience-row{display:grid;grid-template-columns:88px minmax(0,1fr);gap:24px;padding:22px 0;align-items:stretch}
@@ -294,7 +290,7 @@
 
     /* small responsive tweaks */
     @media (max-width:800px){
-      .grid{grid-template-columns:1fr}
+      .experience-grid{grid-template-columns:1fr;gap:24px}
       .title{font-size:32px}
       .avatar-container{ bottom: -70px; }
       .header-info{ margin-top: 90px; }
@@ -356,80 +352,72 @@
   <main class="container">
     <section id="about">
       <h2><span class="tag">About</span> Biography</h2>
-      <div class="grid biography-grid">
-        <div class="card biography-copy">
-          <p>
-            I am the CEO of Sichuan Jizhi Technology Co., Ltd., a role I have held since May 2026.
-            I lead our work on physiological-signal foundation models for clinical applications,
-            paired with smart rings for on-device data acquisition and recording.
-          </p>
-          <p>
-            My research focuses on AI for healthcare and medical time-series foundation models.
-            My current work brings this research into medical applications, connecting physiological
-            data collected by wearable devices with the models that learn from those signals.
-          </p>
-          <p>
-            Previously, I was a Visiting Scholar at Emory University from June 2024 to May 2026,
-            advised by <a href="https://www.cs.emory.edu/~jyang71/">Prof. Carl Yang</a>.
-            Before that, I worked as a Research Assistant at New York University Shanghai
-            and a Summer Research Intern at Rice University.
-          </p>
-        </div>
-        <div class="card position-card">
-          <h3>Current Position</h3>
-          <p><strong>CEO</strong><br>Sichuan Jizhi Technology Co., Ltd.<span class="position-period">May 2026 - Present</span></p>
-          <h3>Current Focus</h3>
-          <p>Physiological-signal foundation models for clinical applications, with smart rings for data acquisition and recording.</p>
-          <h3>Research Keywords</h3>
-          <p>AI for Healthcare, Physiological Signals, Time Series, Foundation Models, Wearable Sensing.</p>
-        </div>
+      <div class="biography-copy">
+        <p>
+          I am the CEO of Sichuan Jizhi Technology Co., Ltd., a role I have held since May 2026.
+          I lead our work on physiological-signal foundation models for clinical applications,
+          paired with smart rings for on-device data acquisition and recording.
+        </p>
+        <p>
+          My research focuses on AI for healthcare and medical time-series foundation models.
+          My current work brings this research into medical applications, connecting physiological
+          data collected by wearable devices with the models that learn from those signals.
+        </p>
+        <p>
+          Previously, I was a Visiting Scholar at Emory University from June 2024 to May 2026,
+          advised by <a href="https://www.cs.emory.edu/~jyang71/">Prof. Carl Yang</a>.
+          Before that, I worked as a Research Assistant at New York University Shanghai
+          and a Summer Research Intern at Rice University.
+        </p>
       </div>
     </section>
 
     <section id="experience">
       <h2><span class="tag" style="background:var(--yellow)">Experience</span> Experience</h2>
-      <div class="experience-group" id="education">
-        <h3 class="experience-heading">Education</h3>
-        <ul class="experience-list">
-          <li class="experience-row">
-            <div class="experience-logo"><img src="photo/logos/tongji.png" alt="Tongji University logo" loading="lazy"></div>
-            <div class="experience-description">
-              <p>[M.E., Tongji University], <span class="experience-period">[2021 - 2024]</span></p>
-            </div>
-          </li>
-          <li class="experience-row">
-            <div class="experience-logo"><img src="photo/logos/jiaxing.png" alt="Jiaxing University logo" loading="lazy"></div>
-            <div class="experience-description">
-              <p>[B.E., Jiaxing University], <span class="experience-period">[2017 - 2021]</span></p>
-            </div>
-          </li>
-        </ul>
-      </div>
-      <div class="experience-group" id="intern">
-        <h3 class="experience-heading">Intern</h3>
-        <ul class="experience-list">
-          <li class="experience-row">
-            <div class="experience-logo"><img src="photo/logos/emory.svg" alt="Emory University logo" loading="lazy"></div>
-            <div class="experience-description">
-              <p>[Visiting Scholar, Emory University], <span class="experience-period">[Jun. 2024 - May. 2026]</span></p>
-              <p class="experience-detail">Advisor: <a href="https://www.cs.emory.edu/~jyang71/">Prof. Carl Yang</a> · Atlanta, USA</p>
-            </div>
-          </li>
-          <li class="experience-row">
-            <div class="experience-logo"><img src="photo/logos/nyu-shanghai.jpg" alt="New York University torch logo" loading="lazy"></div>
-            <div class="experience-description">
-              <p>[Research Assistant, New York University Shanghai], <span class="experience-period">[Sep. 2023 - Jun. 2024]</span></p>
-              <p class="experience-detail">Advisor: Prof. Qiaoyu (Steven) Tan · Shanghai, China</p>
-            </div>
-          </li>
-          <li class="experience-row">
-            <div class="experience-logo"><img src="photo/logos/rice.svg" alt="Rice University logo" loading="lazy"></div>
-            <div class="experience-description">
-              <p>[Summer Research Intern, Rice University], <span class="experience-period">[May. 2023 - Sep. 2023]</span></p>
-              <p class="experience-detail">Advisor: Prof. Xia (Ben) Hu · Remote</p>
-            </div>
-          </li>
-        </ul>
+      <div class="experience-grid">
+        <div class="experience-group" id="education">
+          <h3 class="experience-heading">Education</h3>
+          <ul class="experience-list">
+            <li class="experience-row">
+              <div class="experience-logo"><img src="photo/logos/tongji.png" alt="Tongji University logo" loading="lazy"></div>
+              <div class="experience-description">
+                <p>[M.E., Tongji University], <span class="experience-period">[2021 - 2024]</span></p>
+              </div>
+            </li>
+            <li class="experience-row">
+              <div class="experience-logo"><img src="photo/logos/jiaxing.png" alt="Jiaxing University logo" loading="lazy"></div>
+              <div class="experience-description">
+                <p>[B.E., Jiaxing University], <span class="experience-period">[2017 - 2021]</span></p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="experience-group" id="intern">
+          <h3 class="experience-heading">Intern</h3>
+          <ul class="experience-list">
+            <li class="experience-row">
+              <div class="experience-logo"><img src="photo/logos/emory.svg" alt="Emory University logo" loading="lazy"></div>
+              <div class="experience-description">
+                <p>[Visiting Scholar, Emory University], <span class="experience-period">[Jun. 2024 - May. 2026]</span></p>
+                <p class="experience-detail">Advisor: <a href="https://www.cs.emory.edu/~jyang71/">Prof. Carl Yang</a> · Atlanta, USA</p>
+              </div>
+            </li>
+            <li class="experience-row">
+              <div class="experience-logo"><img src="photo/logos/nyu-shanghai.jpg" alt="New York University torch logo" loading="lazy"></div>
+              <div class="experience-description">
+                <p>[Research Assistant, New York University Shanghai], <span class="experience-period">[Sep. 2023 - Jun. 2024]</span></p>
+                <p class="experience-detail">Advisor: Prof. Qiaoyu (Steven) Tan · Shanghai, China</p>
+              </div>
+            </li>
+            <li class="experience-row">
+              <div class="experience-logo"><img src="photo/logos/rice.svg" alt="Rice University logo" loading="lazy"></div>
+              <div class="experience-description">
+                <p>[Summer Research Intern, Rice University], <span class="experience-period">[May. 2023 - Sep. 2023]</span></p>
+                <p class="experience-detail">Advisor: Prof. Xia (Ben) Hu · Remote</p>
+              </div>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
 
